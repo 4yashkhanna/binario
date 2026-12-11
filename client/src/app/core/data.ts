@@ -54,12 +54,56 @@ export const findRoute = (from: string, to: string) => {
   return { both: ROUTES.find(r => has(r, from) && has(r, to)), nearest: ROUTES.find(r => has(r, to)) ?? ROUTES.find(r => has(r, from)) };
 };
 
-/** Discover · the Alpine Line, current stop Lucerne (2 of 5). */
-export const PLACES = [
-  { name: 'Pilatus cogwheel railway', time: 'Half day', img: 'pilatus', w: 800, h: 1000 },
-  { name: 'Chapel Bridge', time: '1 hour', img: 'pc-lucerne', w: 900, h: 600 },
-  { name: 'Lake steamer', time: '2 hours', img: 'steamer', w: 800, h: 1000 },
+/** Discover · the five stops of the Alpine Line, each with its own places, live weather and next train. */
+export interface Place { name: string; time: string; img: string; w: number; h: number; }
+export interface AlpineStop {
+  name: string; lat: number; lng: number; bg: string; text: string; train: string; places: Place[];
+}
+export const ALPINE_STOPS: AlpineStop[] = [
+  {
+    name: 'Zurich', lat: 47.37, lng: 8.54, bg: 'discover-zurich', train: 'Lucerne in 41 min, every 30 min',
+    text: 'The line starts at the top of Lake Zurich. Walk the lakeside promenade and the old town, then take a window seat south to Lucerne.',
+    places: [
+      { name: 'Lakeside promenade', time: '1 hour', img: 'zurich-promenade', w: 640, h: 800 },
+      { name: 'Window seat to Lucerne', time: '41 minutes', img: 'train-window', w: 1600, h: 1067 },
+    ],
+  },
+  {
+    name: 'Lucerne', lat: 47.05, lng: 8.31, bg: 'discover-lucerne', train: 'Next train from Zurich 09:04',
+    text: 'A lakeside city of covered wooden bridges, 41 minutes from Zurich. Two nights here leaves time for Mount Pilatus and a steamer across the lake.',
+    places: [
+      { name: 'Pilatus cogwheel railway', time: 'Half day', img: 'pilatus', w: 800, h: 1000 },
+      { name: 'Chapel Bridge', time: '1 hour', img: 'pc-lucerne', w: 900, h: 600 },
+      { name: 'Lake steamer', time: '2 hours', img: 'steamer', w: 800, h: 1000 },
+    ],
+  },
+  {
+    name: 'Interlaken', lat: 46.69, lng: 7.86, bg: 'discover-interlaken', train: 'From Lucerne 1 h 50 min',
+    text: 'The town between two lakes, under the Jungfrau. The train from Lucerne climbs the Brünig Pass with turquoise water on both sides.',
+    places: [
+      { name: 'Lake Brienz from your seat', time: 'On the way in', img: 'interlaken-lake', w: 640, h: 800 },
+      { name: 'Bernese Oberland peaks', time: 'Day trip', img: 'interlaken-peaks', w: 560, h: 700 },
+    ],
+  },
+  {
+    name: 'Zermatt', lat: 46.02, lng: 7.75, bg: 'discover-zermatt', train: 'From Interlaken 2 h 10 min',
+    text: 'A car-free village at the foot of the Matterhorn. Ride the Gornergrat railway up for the view, and stay for the sunset on the peak.',
+    places: [
+      { name: 'Gornergrat railway', time: 'Half day', img: 'zermatt-gornergrat', w: 720, h: 890 },
+      { name: 'Matterhorn at sunset', time: '1 hour', img: 'zermatt-village', w: 400, h: 500 },
+    ],
+  },
+  {
+    name: 'St. Moritz', lat: 46.5, lng: 9.84, bg: 'discover-stmoritz', train: 'Glacier Express from Zermatt 8 h',
+    text: 'The end of the line, high in the Engadin. The Glacier Express gets here over the Albula viaducts, one of the great train rides of the Alps.',
+    places: [
+      { name: 'Albula viaducts', time: 'On the way in', img: 'stmoritz-viaduct', w: 400, h: 500 },
+      { name: 'Engadin peaks', time: 'Day trip', img: 'stmoritz-albula', w: 400, h: 500 },
+    ],
+  },
 ];
+/** Kept for anything that still wants Lucerne's places. */
+export const PLACES = ALPINE_STOPS[1].places;
 
 /** Postcards: live weather per city (Open-Meteo) and the euro rate (Frankfurter). */
 export const POSTCARDS = [

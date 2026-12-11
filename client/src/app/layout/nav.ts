@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { Drawer } from 'primeng/drawer';
 import { filter } from 'rxjs';
@@ -15,7 +15,7 @@ export const LINKS = [
   selector: 'app-nav',
   imports: [RouterLink, Drawer],
   template: `
-    <header class="nav" [class.nav--home]="home()">
+    <header class="nav" [class.nav--home]="home()" [class.is-stuck]="stuck()">
       <a routerLink="/" class="logo" aria-label="Binario home">
         <img src="img/logo.svg" alt="" width="30" height="30" /><span>binario</span>
       </a>
@@ -52,6 +52,11 @@ export class Nav {
   readonly links = LINKS;
   readonly menu = signal(false);
   readonly home = signal(true);
+  /** Past the top of the page the home nav becomes a solid glass bar, so it stays readable over any section. */
+  readonly stuck = signal(false);
+
+  @HostListener('window:scroll')
+  onScroll() { this.stuck.set(window.scrollY > 24); }
 
   constructor() {
     this.router.events.pipe(filter(e => e instanceof NavigationEnd)).subscribe(e => this.home.set((e as NavigationEnd).urlAfterRedirects.split(/[?#]/)[0] === '/'));

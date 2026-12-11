@@ -81,11 +81,11 @@ main:focus { outline: none; }
 .logo { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 24px; font-weight: 500; letter-spacing: -.01em; color: #fff; margin: 0; }
 .logo img { width: 30px; height: 30px; }
 .nav {
-  position: absolute; inset: 0 0 auto; z-index: 50; display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
+  position: fixed; inset: 0 0 auto; z-index: 50; transition: padding .3s var(--ease), background-color .3s var(--ease), box-shadow .3s var(--ease); display: grid; grid-template-columns: 1fr auto 1fr; align-items: start;
   padding: 40px 40px 0;
 }
 .nav__glass {
-  margin-top: 44px; gap: 40px; padding: 14px 36px; border-radius: 999px;
+  margin-top: 44px; transition: margin .3s var(--ease); gap: 40px; padding: 14px 36px; border-radius: 999px;
   background: rgb(255 255 255 / .22); border: 1px solid rgb(255 255 255 / .6); backdrop-filter: blur(9px);
 }
 .nav__glass .link { background: none; border: 0; padding: 0; font-size: 15px; font-weight: 500; color: var(--ink); text-decoration: none; white-space: nowrap; position: relative; }
@@ -189,19 +189,26 @@ main:focus { outline: none; }
 /* ---------- discover ---------- */
 .discover { position: relative; min-height: 900px; color: #fff; overflow: hidden; background: #0b1a18; }
 .discover--ph { min-height: 900px; }
-.discover__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.discover__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 20 20 / .75), rgb(8 20 20 / .25) 55%, rgb(8 20 20 / .1)); }
+.discover__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; opacity: 0; transition: opacity .8s var(--ease); }
+.discover__bg.is-on { opacity: 1; }
+.discover__scrim { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 20 20 / .82), rgb(8 20 20 / .4) 55%, rgb(8 20 20 / .2)), linear-gradient(180deg, rgb(8 20 20 / .35), transparent 30%); }
 .discover__pager { position: absolute; left: 64px; top: 130px; height: 640px; width: 2px; }
 .discover__line { position: absolute; inset: 0; background: rgb(255 255 255 / .35); }
-.discover__dot { position: absolute; left: -3px; width: 8px; height: 8px; border-radius: 50%; background: #fff; transform: translateY(-50%); }
+.discover__dot { position: absolute; left: -11px; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; transform: translateY(-50%); cursor: pointer; }
+.discover__dot::before { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #fff; transition: transform .2s var(--ease); }
+.discover__dot:hover::before { transform: scale(1.5); }
+.discover__dot.is-on { pointer-events: none; }
+.discover__dot.is-on::before { opacity: 0; }
+.discover__dot:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .discover__current {
   position: absolute; left: -25px; width: 52px; height: 52px; border-radius: 50%; transform: translateY(-50%); display: grid; place-items: center;
   background: rgb(255 255 255 / .14); border: 1px solid rgb(255 255 255 / .5); backdrop-filter: blur(6px); font-size: 15px;
+  transition: top .5s var(--ease); pointer-events: none;
 }
 .discover__count { position: absolute; bottom: -40px; left: -20px; transform: rotate(-90deg); font-size: 12px; letter-spacing: .1em; white-space: nowrap; }
 .discover__inner { position: relative; padding: 130px 0 110px clamp(20px, 10.4vw, 150px); }
 .discover__copy { padding-right: 24px; }
-.discover__ghost { font-size: 80px; font-weight: 500; line-height: 1; opacity: .22; filter: blur(1.5px); letter-spacing: -.02em; margin: 24px 0 12px; }
+.discover__ghost { display: block; background: none; border: 0; padding: 0; color: #fff; text-align: left; cursor: pointer; transition: opacity .25s var(--ease); font-size: 80px; font-weight: 500; line-height: 1; opacity: .22; filter: blur(1.5px); letter-spacing: -.02em; margin: 24px 0 12px; }
 .discover__ghost--next { margin: 56px 0 0; }
 .discover__name { font-size: clamp(64px, 7.2vw, 104px); font-weight: 500; line-height: 1; letter-spacing: -.03em; margin-bottom: 28px; }
 .discover__text { font-size: 17px; line-height: 1.6; max-width: 470px; margin-bottom: 20px; }
@@ -450,7 +457,8 @@ main:focus { outline: none; }
   .pc, .pc-back { --r: 0deg; }
 }
 @media (max-width: 767.98px) {
-  .nav { position: absolute; padding: 18px 20px 0; }
+  .nav { position: fixed; padding: 18px 20px 0; }
+  .nav.is-stuck { padding: 10px 20px; }
   .nav--home .logo { color: var(--ink); }
   .nav__menu { border-color: var(--line); background: #fff; }
   .hero { min-height: 0; background: #fff; }
@@ -516,3 +524,36 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- sticky nav (home): glass bar once you scroll ---------- */
+.nav.is-stuck { padding-top: 14px; padding-bottom: 14px; align-items: center; background: rgb(255 255 255 / .82); backdrop-filter: blur(14px); box-shadow: 0 1px 0 rgb(0 0 0 / .06), 0 10px 30px rgb(0 0 0 / .08); }
+.nav.is-stuck .nav__glass { margin-top: 0; background: transparent; border-color: transparent; backdrop-filter: none; }
+.nav.is-stuck .logo, .nav.is-stuck .nav__glass .link { color: var(--ink); }
+.nav:not(.nav--home).is-stuck { background: var(--ink); }
+.nav:not(.nav--home).is-stuck .logo, .nav:not(.nav--home).is-stuck .nav__glass .link { color: #fff; }
+.nav:not(.nav--home) { position: sticky; }
+@media (prefers-reduced-motion: reduce) { .nav, .nav__glass { transition: none; } }
+
+/* ---------- Discover: five stops ---------- */
+.discover__ghost:hover:not(:disabled) { opacity: .5; }
+.discover__ghost:focus-visible { outline: 2px solid #fff; outline-offset: 4px; opacity: .6; }
+.discover__ghost.is-empty { visibility: hidden; cursor: default; }
+.discover__roll { overflow: hidden; }
+.discover__stop { animation: stop-in .55s var(--ease) both; }
+.discover__stop.from-up { animation-name: stop-in-down; }
+@keyframes stop-in { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+@keyframes stop-in-down { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: none; } }
+.place { animation: place-in .5s var(--ease) both; }
+.place:nth-child(2) { animation-delay: .06s; }
+.place:nth-child(3) { animation-delay: .12s; }
+@keyframes place-in { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: none; } }
+/* Room after the last card, so every card (Chapel Bridge included) can snap to the start. */
+.places::after { content: ''; flex: 0 0 calc(100% - 400px); }
+.stop-pills { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 4px -20px 8px; padding: 0 20px; }
+.stop-pills button { white-space: nowrap; font-size: 14px; padding: 8px 14px; border-radius: 999px; color: #fff; background: rgb(255 255 255 / .12); border: 1px solid rgb(255 255 255 / .35); }
+.stop-pills button.is-on { background: #fff; color: var(--ink); }
+@media (max-width: 767.98px) { .places::after { flex-basis: calc(100% - 250px); } }
+@media (prefers-reduced-motion: reduce) { .discover__stop, .place { animation: none; } .discover__bg { transition: none; } }
+.discover__bg--zermatt { object-position: center 70%; }
+.nav.is-stuck .btn-light { box-shadow: inset 0 0 0 1px var(--line); }
+section[id], [id="discover"] { scroll-margin-top: 84px; }
