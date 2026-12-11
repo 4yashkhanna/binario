@@ -557,3 +557,7 @@ main:focus { outline: none; }
 .discover__bg--zermatt { object-position: center 70%; }
 .nav.is-stuck .btn-light { box-shadow: inset 0 0 0 1px var(--line); }
 section[id], [id="discover"] { scroll-margin-top: 84px; }
+
+/* Error summary above a form: a clear gap before the first field (the grid row's gutter cancels out). */
+.form-summary:has(.p-message) { margin-bottom: 20px; }
+.form-summary--grid:has(.p-message) { margin-bottom: 28px; }

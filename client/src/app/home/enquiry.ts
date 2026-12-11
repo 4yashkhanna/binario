@@ -31,7 +31,7 @@ const bothDates = (c: AbstractControl) => (Array.isArray(c.value) && c.value[0] 
               <span class="overline">Binario · Enquiry ticket</span>
               <span class="small muted">No payment at this step · Fields marked * are needed</span>
             </div>
-            <div aria-live="assertive">@if (summaryText()) { <p-message severity="error" styleClass="mb-3">{{ summaryText() }}</p-message> }</div>
+            <div class="form-summary form-summary--grid" aria-live="assertive">@if (summaryText()) { <p-message severity="error">{{ summaryText() }}</p-message> }</div>
             <div class="row g-4 gx-lg-5">
               <div class="col-12 col-md-6 col-xl-4 tfield" data-field="route" [class.is-error]="err('route')">
                 <label for="e-route">Route *</label>

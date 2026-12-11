@@ -25,7 +25,7 @@ import { submit } from '../core/api';
           @if (posted()) { <div class="postmark postmark--land" aria-hidden="true"><span>Posted</span><b>Today</b></div> }
           <h2 id="contact-title" class="h-heading">Contact us</h2>
           <p class="pcd__intro">Questions about a route, a group trip or step-free access. A planner replies within a day. Fields marked * are needed.</p>
-          <div aria-live="assertive">@if (summaryText()) { <p-message severity="error" styleClass="mb-3">{{ summaryText() }}</p-message> }</div>
+          <div class="form-summary" aria-live="assertive">@if (summaryText()) { <p-message severity="error">{{ summaryText() }}</p-message> }</div>
 
           <div class="tfield" data-field="name" [class.is-error]="err('name')">
             <label for="c-name">Full name *</label>
